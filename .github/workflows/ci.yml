@@ -80,3 +80,15 @@ jobs:
           name: xcodebuild-logs
           path: DerivedData/Logs/Build/*.xcactivitylog
           if-no-files-found: ignore
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R DerivedData/Build/Products/Debug-iphoneos/OpenVision.app Payload/
+          zip -qry OpenVision.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: OpenVision-IPA
+          path: OpenVision.ipa
+          if-no-files-found: error
